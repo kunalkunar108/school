@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect,useMemo,useState,type FormEvent } from 'react';
-import { Package,Boxes,Truck,AlertTriangle,Plus,Search,Pencil,Trash2,X,Download,Printer,ArrowDownToLine,ArrowUpFromLine,IndianRupee,ClipboardList } from 'lucide-react';
+import { Package,Boxes,Truck,AlertTriangle,Plus,Search,Pencil,Trash2,X,Download,Printer,ArrowDownToLine,ArrowUpFromLine,IndianRupee,ClipboardList,CheckCircle2 } from 'lucide-react';
 
 type Item={id:string,name:string,sku:string,category:string,unit:string,quantity:number,reorderLevel:number,cost:number,supplierId:string,location:string};
 type Supplier={id:string,name:string,contact:string,email:string,phone:string,address:string,status:'Active'|'Inactive'};
