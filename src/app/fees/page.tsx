@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Banknote, CheckCircle2, Download, FileText, IndianRupee, Plus, ReceiptText, Search, Wallet, X } from 'lucide-react';
+import { Banknote, CheckCircle2, Download, FileText, IndianRupee, Plus, ReceiptText, Search, Wallet, X, Users } from 'lucide-react';
 
 type Student={id:string;admissionNo:string;name:string;className:string;section:string;guardian:string;phone:string;status:'Active'|'Inactive'};
 type SchoolClass={id:string;name:string;sections:string[];subjects:string[];classTeacher:string};
