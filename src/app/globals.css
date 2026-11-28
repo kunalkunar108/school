@@ -236,3 +236,41 @@ a { color: inherit; text-decoration: none; }
   .staff-directory .filter-select { min-width:0; }
   .staff-contact { min-width:150px; }
 }
+
+
+/* Daily student attendance */
+.attendance-controls { display:grid; grid-template-columns:1.1fr 1fr .8fr 1fr; align-items:end; gap:14px; margin:18px 0; padding:18px; }
+.attendance-controls .form-field { gap:7px; }
+.attendance-controls .form-field span { display:flex; align-items:center; gap:6px; }
+.attendance-controls .form-field input, .attendance-controls .form-field select { height:38px; }
+.attendance-teacher { display:grid; gap:6px; padding:0 3px 8px; }
+.attendance-teacher span { color:#929daf; font-size:10px; }
+.attendance-teacher strong { color:#34445d; font-size:12px; }
+.attendance-register { margin-top:18px; padding:0; overflow:hidden; }
+.attendance-register-head { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:19px; border-bottom:1px solid var(--line); }
+.attendance-bulk { display:flex; align-items:center; gap:8px; }
+.attendance-bulk-present { display:inline-flex; align-items:center; gap:7px; height:35px; padding:0 11px; border:1px solid #ccebdc; border-radius:8px; background:#effaf4; color:#16835e; font-size:10px; font-weight:700; }
+.attendance-bulk-present:hover { background:#e3f6ec; }
+.attendance-bulk-present:disabled, .secondary-button:disabled, .primary-button:disabled { opacity:.45; cursor:not-allowed; }
+.attendance-list-toolbar { display:flex; justify-content:flex-end; gap:9px; padding:13px 19px; border-bottom:1px solid var(--line); }
+.attendance-list-toolbar .directory-search { margin-right:auto; }
+.attendance-actions { display:flex; flex-wrap:wrap; gap:5px; }
+.attendance-choice { min-width:63px; height:29px; padding:0 8px; border:1px solid #e6ebf2; border-radius:7px; background:white; color:#8490a2; font-size:9px; font-weight:700; }
+.attendance-choice:hover { border-color:#c4d0e4; }
+.attendance-choice.chosen.present { border-color:#a9dfc4; background:#eaf8f1; color:#16835e; }
+.attendance-choice.chosen.absent { border-color:#f1c1bd; background:#fff0ef; color:#c34e4e; }
+.attendance-choice.chosen.late { border-color:#f0d7a5; background:#fff7e8; color:#a97921; }
+.attendance-register-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 19px; border-top:1px solid var(--line); color:#8793a5; font-size:10px; }
+.attendance-register-footer > div { display:flex; align-items:center; gap:14px; }
+.attendance-saved { display:inline-flex; align-items:center; gap:5px; color:#16835e; font-weight:650; }
+.attendance-note { margin:12px 2px; color:#929daf; font-size:10px; line-height:1.6; }
+@media(max-width:900px) { .attendance-controls { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) {
+ .attendance-register-head { align-items:flex-start; flex-direction:column; }
+ .attendance-bulk { width:100%; flex-wrap:wrap; }
+ .attendance-list-toolbar { justify-content:flex-start; padding:12px; }
+ .attendance-list-toolbar .directory-search { flex:1; min-width:160px; }
+ .attendance-register-footer { align-items:flex-start; flex-direction:column; }
+ .attendance-register-footer > div { width:100%; justify-content:space-between; }
+}
+@media(max-width:430px) { .attendance-controls { grid-template-columns:1fr; } .attendance-choice { min-width:56px; } }
