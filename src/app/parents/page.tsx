@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Search, Users, Phone, GraduationCap } from 'lucide-react';
+import { Search, Phone, GraduationCap } from 'lucide-react';
 
 type Student = { id: string; admissionNo: string; name: string; className: string; section: string; gender: string; guardian: string; phone: string; status: 'Active' | 'Inactive' };
 const sample: Student[] = [
@@ -11,6 +11,11 @@ const sample: Student[] = [
   { id:'3', admissionNo:'CPS2026003', name:'Vivaan Sharma', className:'Class 12', section:'A', gender:'Male', guardian:'Manoj Sharma', phone:'9876543212', status:'Active' },
   { id:'4', admissionNo:'CPS2026004', name:'Diya Kumari', className:'Class 6', section:'C', gender:'Female', guardian:'Sunil Kumar', phone:'9876543213', status:'Active' },
   { id:'5', admissionNo:'CPS2026005', name:'Aditya Verma', className:'Class 9', section:'A', gender:'Male', guardian:'Rakesh Verma', phone:'9876543214', status:'Active' },
+  { id:'6', admissionNo:'CPS2026006', name:'Isha Gupta', className:'Class 5', section:'B', gender:'Female', guardian:'Pankaj Gupta', phone:'9876543215', status:'Active' },
+  { id:'7', admissionNo:'CPS2026007', name:'Reyansh Das', className:'Class 7', section:'A', gender:'Male', guardian:'Sanjay Das', phone:'9876543216', status:'Inactive' },
+  { id:'8', admissionNo:'CPS2026008', name:'Saanvi Patel', className:'Class 11', section:'B', gender:'Female', guardian:'Nitin Patel', phone:'9876543217', status:'Active' },
+  { id:'9', admissionNo:'CPS2026009', name:'Arjun Sinha', className:'Class 4', section:'A', gender:'Male', guardian:'Deepak Sinha', phone:'9876543218', status:'Active' },
+  { id:'10', admissionNo:'CPS2026010', name:'Myra Roy', className:'Class 3', section:'C', gender:'Female', guardian:'Aakash Roy', phone:'9876543219', status:'Active' },
 ];
 export default function ParentsPage() {
   const [students,setStudents]=useState<Student[]>(sample);
