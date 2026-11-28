@@ -19,7 +19,7 @@ const seedEmployees:Employee[]=[
 const blankEmployee=():Employee=>({id:'',employeeId:'',name:'',designation:'',department:'Teaching',status:'Active',basic:0,hra:0,allowance:0,deduction:0,bankRef:''});
 const blankPayroll=():Omit<Payroll,'id'|'employeeName'|'designation'|'net'|'paidDate'>=>({employeeId:'',month:currentMonth(),basic:0,hra:0,allowance:0,bonus:0,deduction:0,status:'Pending',method:'Bank Transfer',reference:''});
 function netPay(p:Pick<Payroll,'basic'|'hra'|'allowance'|'bonus'|'deduction'>){return Math.max(0,p.basic+p.hra+p.allowance+p.bonus-p.deduction);}
-function escapeHtml(value:string){return value.replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]||ch));}
+function escapeHtml(value:string){return value.replace(/[&<>"']/g,ch=>{switch(ch){case '&':return '&amp;';case '<':return '&lt;';case '>':return '&gt;';case '"':return '&quot;';case "'":return '&#39;';default:return ch;}});}
 export default function HRPage(){
  const [employees,setEmployees]=useState<Employee[]>(seedEmployees),[payroll,setPayroll]=useState<Payroll[]>([]),[ready,setReady]=useState(false);
  const [tab,setTab]=useState<'overview'|'employees'|'payroll'|'history'>('overview');
