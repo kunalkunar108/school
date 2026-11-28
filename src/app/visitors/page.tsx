@@ -28,7 +28,12 @@ export default function VisitorsPage(){
  const checkedIn=todays.filter(v=>v.status==='Checked In').length;
  const expected=todays.filter(v=>v.status==='Expected').length;
  const completed=todays.filter(v=>v.status==='Checked Out').length;
- const filtered=useMemo(()=>visits.filter(v=>(!query||[v.name,v.phone,v.organization,v.host,v.passNo,v.purpose].some(x=>x.toLowerCase().includes(query.toLowerCase())))&&(statusFilter==='All statuses'||v.status===statusFilter)&&(dateFilter==='All dates'||(dateFilter==='Today'?v.date===today():dateFilter==='This week'?v.date>=new Date(Date.now()-6*86400000).toISOString().slice(0,10):v.date.slice(0,7)===today().slice(0,7))),[visits,query,statusFilter,dateFilter]);
+  const filtered=useMemo(()=>visits.filter(v=>{
+    const matchesQuery=!query||[v.name,v.phone,v.organization,v.host,v.passNo,v.purpose].some(x=>x.toLowerCase().includes(query.toLowerCase()));
+    const matchesStatus=statusFilter==='All statuses'||v.status===statusFilter;
+    const matchesDate=dateFilter==='All dates'||(dateFilter==='Today'?v.date===today():dateFilter==='This week'?v.date>=new Date(Date.now()-6*86400000).toISOString().slice(0,10):v.date.slice(0,7)===today().slice(0,7));
+    return matchesQuery&&matchesStatus&&matchesDate;
+  }),[visits,query,statusFilter,dateFilter]);
  function openNew(){setEditing(null);setForm(blank());setModal(true);}
  function openEdit(v:Visit){setEditing(v.id);setForm({...v});setModal(true);}
  function save(e:FormEvent){e.preventDefault();if(!form.name.trim()||!form.phone.trim()||!form.purpose.trim()||!form.host.trim())return;const row={...form,id:editing||'VIS-'+Date.now(),passNo:form.passNo||'VP-'+String(Date.now()).slice(-5)};setVisits(old=>editing?old.map(v=>v.id===editing?row:v):[{...row,status:'Expected'},...old]);setModal(false);}
