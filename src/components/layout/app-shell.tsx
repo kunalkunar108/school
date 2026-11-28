@@ -112,7 +112,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <select className="session-select" defaultValue="2026-27" aria-label="Academic session">
               <option value="2026-27">2026–2027</option><option value="2025-26">2025–2026</option>
             </select>
-            <button className="icon-button" aria-label="Notifications"><Bell size={16}/></button>
+            <Link className="icon-button" href="/messages" aria-label="Notifications"><Bell size={16}/></Link>
             <div className="profile">
               <div className="profile-avatar">AS</div>
               <div className="profile-copy"><div className="profile-name">Ananya Sharma</div><div className="profile-role">School Administrator</div></div>

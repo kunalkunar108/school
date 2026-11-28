@@ -1,18 +1,16 @@
+import Link from 'next/link';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, Bus, CalendarCheck, CalendarDays,
-  GraduationCap, IndianRupee, Plus, UserPlus, Wallet,
+  ArrowRight, ArrowUpRight, BookOpen, CalendarCheck, CalendarDays,
+  GraduationCap, IndianRupee, Plus, UserPlus, Users, Wallet,
 } from 'lucide-react';
 
 const stats = [
   { label: 'Total Students', value: '1,200', change: '+8.2%', note: 'Compared to last session', icon: GraduationCap, color: '#edf2ff', ink: '#416bd0' },
-  { label: 'Teaching Staff', value: '60', change: '+4.5%', note: 'Across 14 classes', icon: UsersIcon, color: '#e9f8f2', ink: '#15966b' },
+  { label: 'Teaching Staff', value: '60', change: '+4.5%', note: 'Across 14 classes', icon: Users, color: '#e9f8f2', ink: '#15966b' },
   { label: "Today's Attendance", value: '92.5%', change: '+2.1%', note: '1,110 students present', icon: CalendarCheck, color: '#fff5e5', ink: '#d3942d' },
   { label: 'Fees Collected', value: '₹8.4L', change: '+12.8%', note: 'This academic session', icon: Wallet, color: '#f3edff', ink: '#8860c9' },
 ];
 
-function UsersIcon(props: React.ComponentProps<typeof GraduationCap>) {
-  return <GraduationCap {...props} />;
-}
 
 const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const collected = [42,58,49,72,64,83,69,91,76,86,95,88];
@@ -33,7 +31,7 @@ const activities = [
 ];
 
 function PanelHeading({ title, subtitle, action }: { title: string; subtitle: string; action?: string }) {
-  return <div className="panel-heading"><div><h2 className="panel-title">{title}</h2><div className="panel-subtitle">{subtitle}</div></div>{action && <button className="secondary-button">{action}<ArrowRight size={13}/></button>}</div>;
+  return <div className="panel-heading"><div><h2 className="panel-title">{title}</h2><div className="panel-subtitle">{subtitle}</div></div>{action && <Link className="secondary-button" href="/reports/financial">{action}<ArrowRight size={13}/></Link>}</div>;
 }
 
 export default function DashboardPage() {
@@ -41,7 +39,7 @@ export default function DashboardPage() {
     <div className="content">
       <div className="page-heading">
         <div><div className="eyebrow">SATURDAY, 28 NOVEMBER 2026</div><h1 className="page-title">Good morning, Ananya 👋</h1><div className="page-subtitle">Here&apos;s what&apos;s happening at Crescent Public School today.</div></div>
-        <button className="primary-button"><Plus size={15}/> Quick action</button>
+        <Link className="primary-button" href="/admissions"><Plus size={15}/> Quick action</Link>
       </div>
 
       <section className="stats-grid">
