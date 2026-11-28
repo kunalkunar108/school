@@ -394,3 +394,82 @@ a { color: inherit; text-decoration: none; }
  .modal-backdrop { position:static; display:block; padding:0; background:white; }
  .report-modal { width:100%; max-height:none; overflow:visible; padding:0; box-shadow:none; }
 }
+
+
+/* Timetable management */
+.timetable-toolbar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 16px; margin-top:18px; }
+.timetable-view-toggle { display:flex; gap:4px; padding:4px; border-radius:9px; background:#f2f5fa; flex-shrink:0; }
+.timetable-view-toggle button { padding:8px 12px; border:0; border-radius:7px; color:#77849a; background:transparent; font-size:11px; font-weight:700; }
+.timetable-view-toggle button.selected { color:#315fce; background:white; box-shadow:0 1px 4px #1c2b4612; }
+.timetable-filters { display:flex; align-items:flex-end; justify-content:flex-end; gap:10px; flex-wrap:wrap; }
+.timetable-filters label { display:grid; gap:4px; color:#8b97a8; font-size:9px; font-weight:700; }
+.timetable-filters select { min-width:110px; height:34px; border:1px solid var(--line); border-radius:7px; padding:0 8px; color:#34445d; background:white; font-size:10px; }
+.timetable-filters .secondary-button { height:34px; padding:0 10px; font-size:10px; }
+.timetable-panel { margin-top:14px; padding:0; overflow:hidden; }
+.timetable-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:17px 19px; border-bottom:1px solid var(--line); }
+.timetable-count { padding:6px 9px; border-radius:20px; background:#edf3ff; color:#315fce; font-size:9px; font-weight:700; white-space:nowrap; }
+.timetable-scroll { overflow:auto; }
+.timetable-grid { width:100%; min-width:950px; border-collapse:collapse; table-layout:fixed; }
+.timetable-grid th { padding:12px 8px; background:#f8faff; color:#8290a4; font-size:9px; font-weight:800; letter-spacing:.6px; text-align:center; border-bottom:1px solid var(--line); }
+.timetable-grid th:first-child { width:125px; text-align:left; padding-left:16px; }
+.timetable-grid td { height:91px; padding:6px; vertical-align:middle; border-right:1px solid #f0f2f6; border-bottom:1px solid #f0f2f6; }
+.timetable-grid td:last-child { border-right:0; }
+.time-cell { padding-left:16px !important; }
+.time-cell strong,.time-cell span { display:block; }
+.time-cell strong { color:#465570; font-size:10px; }
+.time-cell span { margin-top:5px; color:#9aa5b5; font-size:9px; }
+.timetable-slot { min-height:66px; padding:8px; border-radius:7px; text-align:left; }
+.slot-top { display:flex; justify-content:space-between; align-items:flex-start; gap:4px; }
+.slot-top strong { color:#34445d; font-size:10px; }
+.timetable-slot > span { display:block; margin-top:6px; color:#61718b; font-size:9px; line-height:1.3; }
+.timetable-slot small { display:flex; align-items:center; gap:4px; margin-top:5px; color:#8591a4; font-size:8px; }
+.slot-actions { display:flex; gap:2px; }
+.slot-actions button { display:grid; place-items:center; padding:2px; border:0; background:transparent; color:#74829a; }
+.empty-slot { width:100%; min-height:65px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px dashed #e2e8f1; border-radius:7px; background:#fcfdff; color:#a5afbe; font-size:8px; }
+.empty-slot:hover { border-color:#a8bced; color:#315fce; background:#f6f8ff; }
+.break-row td { height:43px; background:#fafbfc; }
+.break-cell { display:flex; align-items:center; justify-content:center; gap:5px; color:#a1aaba; font-size:9px; }
+.break-symbol { font-size:12px; }
+.timetable-footer { display:flex; gap:18px; flex-wrap:wrap; padding:12px 18px; color:#929daf; font-size:9px; }
+.timetable-footer > span { display:flex; align-items:center; gap:6px; }
+.legend-dot { width:7px; height:7px; display:inline-block; border-radius:50%; background:#86a5eb; }
+.break-legend { background:#d1d6df; }
+.timetable-conflicts { margin-top:14px; padding:0; overflow:hidden; }
+.conflict-clear { display:flex; align-items:center; gap:8px; padding:17px 19px; color:#688b79; font-size:10px; }
+.clear-dot { background:#2da879; }
+.conflict-list { padding:5px 18px 14px; }
+.conflict-item { display:flex; align-items:center; gap:9px; padding:10px 0; border-bottom:1px solid #f0f2f6; color:#a35b39; font-size:10px; }
+.conflict-item span { flex:1; color:#6f7c91; }
+.conflict-item strong { color:#a35b39; }
+.conflict-item button { border:0; background:transparent; color:#315fce; font-size:10px; font-weight:700; }
+.timetable-modal { width:min(100%,650px); }
+.timetable-warning { display:flex; gap:10px; margin-top:16px; padding:12px; border:1px solid #f3d5b8; border-radius:9px; background:#fff9f2; color:#bd783c; }
+.timetable-warning div { min-width:0; }
+.timetable-warning strong { font-size:11px; }
+.timetable-warning p { margin:5px 0; color:#8c6b51; font-size:10px; line-height:1.5; }
+.timetable-warning small { color:#a88a72; font-size:9px; }
+.period-config-list { display:grid; gap:8px; max-height:420px; overflow:auto; }
+.period-config-row { display:grid; grid-template-columns:minmax(100px,1fr) 100px 100px 100px 30px; gap:7px; align-items:end; }
+.period-config-row > input,.period-config-row label input,.period-config-row select { width:100%; height:33px; border:1px solid var(--line); border-radius:7px; padding:0 7px; background:white; color:#465570; font-size:10px; }
+.period-config-row label { display:grid; gap:4px; color:#929daf; font-size:9px; }
+.period-config-actions { display:flex; justify-content:space-between; gap:8px; margin-top:18px; }
+@media(max-width:900px) {
+ .timetable-toolbar { align-items:stretch; flex-direction:column; }
+ .timetable-filters { justify-content:flex-start; }
+}
+@media(max-width:560px) {
+ .timetable-filters { align-items:stretch; }
+ .timetable-filters label { flex:1; min-width:120px; }
+ .timetable-filters .secondary-button { flex:1; justify-content:center; }
+ .period-config-row { grid-template-columns:1fr 1fr; padding:9px 0; border-bottom:1px solid var(--line); }
+ .period-config-row > input { grid-column:1/-1; }
+ .period-config-row button { justify-self:end; }
+}
+@media print {
+ .sidebar,.topbar,.page-heading,.stats-grid,.timetable-toolbar,.timetable-conflicts,.exam-note,.slot-actions,.empty-slot { display:none !important; }
+ .main-area { margin:0 !important; }
+ .content { padding:0 !important; }
+ .timetable-panel { border:0 !important; box-shadow:none !important; }
+ .timetable-grid { min-width:0; }
+ .timetable-grid td { height:70px; }
+}
