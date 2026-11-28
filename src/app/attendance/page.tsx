@@ -54,7 +54,7 @@ export default function AttendancePage(){
  const statusFor=(id:string):Mark|''=>dayRecords.find(r=>r.studentId===id)?.status||'';
  const counts={present:dayRecords.filter(r=>r.status==='Present').length,absent:dayRecords.filter(r=>r.status==='Absent').length,late:dayRecords.filter(r=>r.status==='Late').length};
  const marked=dayRecords.length;
- const filtered=roster.filter(s=>(!query||[s.name,s.admissionNo,s.guardian].some(v=>v.toLowerCase().includes(query.toLowerCase())))&&(filter==='All'||statusFor(s.id)===filter));
+ const filtered=roster.filter(s=>(!query||[s.name,s.admissionNo,s.guardian].some(v=>v.toLowerCase().includes(query.toLowerCase())))&&(filter==='All'||(filter==='Unmarked'?!statusFor(s.id):statusFor(s.id)===filter)));
  function setMark(student:Student,status:Mark){
   setSavedMessage(false);
   setRecords(current=>{const next=current.filter(r=>!(r.studentId===student.id&&r.date===date));return [...next,{studentId:student.id,date,className,section,status,note:''}];});
