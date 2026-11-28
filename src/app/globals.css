@@ -640,3 +640,62 @@ a { color: inherit; text-decoration: none; }
 .transport-driver-card .row-actions{flex:0 0 auto}
 @media(max-width:900px){.transport-driver-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.transport-driver-grid{grid-template-columns:1fr}.transport-driver-heading{align-items:flex-start}}
+
+
+/* Inventory management workspace */
+.inventory-tabs{display:flex;align-items:center;gap:7px;margin:18px 0 15px;border-bottom:1px solid var(--line);overflow-x:auto}
+.inventory-tabs button{padding:11px 14px;border:0;border-bottom:2px solid transparent;background:transparent;color:#7b8799;font-size:11px;font-weight:650;white-space:nowrap}
+.inventory-tabs button.selected{color:var(--primary);border-bottom-color:var(--primary)}
+.inventory-stats{margin-top:17px}
+.inventory-dashboard{margin-top:17px}
+.inventory-alert-list{display:grid;gap:2px}
+.inventory-alert-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0f2f6}
+.inventory-alert-row:last-child{border-bottom:0}
+.inventory-item-icon{width:33px;height:33px;display:grid;place-items:center;flex:0 0 auto;border-radius:9px;background:#fff5e5;color:#bd8525}
+.inventory-alert-info{display:grid;gap:4px;flex:1;min-width:0}
+.inventory-alert-info strong{font-size:11px;color:#34445d}
+.inventory-alert-info span{font-size:9px;color:#929daf}
+.inventory-alert-qty{display:grid;gap:3px;text-align:right}
+.inventory-alert-qty strong{font-size:14px;color:#c17b25}
+.inventory-alert-qty span{font-size:9px;color:#929daf}
+.inventory-empty{display:flex;align-items:center;gap:9px;padding:22px 0;color:#16835f;font-size:11px}
+.inventory-quick-actions{display:grid;gap:8px}
+.inventory-quick-actions button{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;text-align:left;color:#8793a5}
+.inventory-quick-actions button:hover{border-color:#cbd8f4;background:#fbfcff}
+.inventory-quick-actions button>span:nth-child(2){display:grid;gap:4px;flex:1}
+.inventory-quick-actions strong{font-size:11px;color:#34445d}
+.inventory-quick-actions small{font-size:9px;color:#929daf}
+.inventory-action-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px}
+.inventory-action-icon.in{background:#eaf8f2;color:#16835f}
+.inventory-action-icon.out{background:#fff0ef;color:#c45d51}
+.inventory-action-icon.adjust{background:#edf3ff;color:#315fce}
+.inventory-supplier-count{display:flex;align-items:center;gap:7px;margin-top:15px;padding-top:12px;border-top:1px solid #f0f2f6;color:#8995a8;font-size:10px}
+.inventory-supplier-count svg{color:#4778df}
+.inventory-recent{margin-top:17px}
+.inventory-register{margin-top:17px;padding:0;overflow:hidden}
+.inventory-register .student-toolbar{align-items:flex-start}
+.inventory-register .student-tools{flex-wrap:wrap;justify-content:flex-end}
+.inventory-register .table-wrap{padding:0 10px 9px}
+.inventory-table{min-width:900px}
+.inventory-movement-pill{display:inline-flex;align-items:center;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}
+.inventory-movement-pill.in{background:#eaf8f2;color:#16835f}
+.inventory-movement-pill.out{background:#fff0ef;color:#c45d51}
+.inventory-movement-pill.adjust{background:#edf3ff;color:#315fce}
+.inventory-disclaimer{margin-top:15px;color:#929daf;font-size:10px;line-height:1.6}
+.inventory-modal{width:min(100%,700px);max-height:calc(100vh - 36px);overflow-y:auto}
+.inventory-movement-hint{grid-column:1/-1;padding:11px 12px;border-radius:8px;background:#f5f8ff;color:#68768d;font-size:11px}
+.inventory-movement-hint strong{color:#315fce}
+@media(max-width:760px){
+ .inventory-register .student-toolbar{flex-direction:column}
+ .inventory-register .student-tools{width:100%;justify-content:flex-start}
+ .inventory-register .student-tools>*{max-width:100%}
+ .inventory-register .directory-search{flex:1;min-width:150px}
+ .inventory-register .filter-select{flex:1}
+ .inventory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){.inventory-tabs button{padding:10px 9px}.inventory-alert-row{gap:8px}}
+@media print{
+ .inventory-tabs,.inventory-page .page-heading button,.inventory-register .student-toolbar .student-tools,.row-actions,.inventory-disclaimer{display:none!important}
+ .inventory-page{padding:0}
+ .inventory-register,.panel{box-shadow:none}
+}
