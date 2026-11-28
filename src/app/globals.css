@@ -575,3 +575,54 @@ a { color: inherit; text-decoration: none; }
  .library-table-panel { border:0; box-shadow:none; }
  .library-table { min-width:0; }
 }
+
+
+/* Transport management workspace */
+.transport-tabs{display:flex;align-items:center;gap:7px;margin:18px 0 15px;border-bottom:1px solid var(--line);overflow-x:auto}
+.transport-tabs button{padding:11px 14px;border:0;border-bottom:2px solid transparent;background:transparent;color:#7b8799;font-size:11px;font-weight:650;white-space:nowrap}
+.transport-tabs button.selected{color:var(--primary);border-bottom-color:var(--primary)}
+.transport-stats{margin-top:17px}
+.transport-dashboard{margin-top:17px}
+.transport-route-list{display:grid;gap:17px}
+.transport-route-row{display:grid;gap:9px}
+.transport-route-main{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.transport-route-main strong{font-size:11px;color:#34445d}
+.transport-route-main span{font-size:10px;color:#8995a8}
+.transport-progress{height:7px;border-radius:20px;background:#edf1f7;overflow:hidden}
+.transport-progress i{display:block;height:100%;border-radius:20px;background:#4778df}
+.transport-finance{display:grid;gap:13px}
+.transport-finance div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:11px;border-bottom:1px solid #f0f2f6}
+.transport-finance div:last-child{border:0;padding:0}
+.transport-finance span{font-size:10px;color:#8491a4}
+.transport-finance strong{font-size:13px;color:#34445d}
+.transport-note,.transport-disclaimer{font-size:10px;color:#929daf;line-height:1.6}
+.transport-note{margin-top:15px;padding:10px;background:#f8faff;border-radius:8px}
+.transport-recent{margin-top:17px}
+.transport-register{margin-top:17px;padding:0;overflow:hidden}
+.transport-register .student-toolbar{align-items:flex-start}
+.transport-register .student-tools{flex-wrap:wrap;justify-content:flex-end}
+.transport-register .table-wrap{padding:0 10px 9px}
+.transport-stop-list{display:grid;gap:4px;margin-top:6px;white-space:normal;min-width:160px}
+.transport-stop-list span{font-size:9px;color:#8b97a8}
+.transport-stop-editor{margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}
+.transport-stop-editor .panel-heading{align-items:center;margin-bottom:12px}
+.transport-stop-editor .panel-heading strong{font-size:12px;color:#34445d}
+.transport-stop-form{display:grid;grid-template-columns:minmax(130px,1.5fr) 1fr 1fr 38px;gap:9px;align-items:end;margin-bottom:10px}
+.transport-stop-form .icon-button{margin-bottom:1px}
+.transport-capacity-hint{grid-column:1/-1;padding:11px 12px;background:#f5f8ff;border-radius:8px;color:#68768d;font-size:11px}
+.transport-capacity-hint strong{color:#315fce}
+.transport-disclaimer{margin-top:17px}
+.transport-modal{max-height:calc(100vh - 36px);overflow-y:auto}
+@media(max-width:760px){
+ .transport-register .student-toolbar{flex-direction:column}
+ .transport-register .student-tools{width:100%;justify-content:flex-start}
+ .transport-register .student-tools>*{max-width:100%}
+ .transport-route-main{align-items:flex-start;flex-direction:column;gap:4px}
+ .transport-stop-form{grid-template-columns:1fr 1fr}
+ .transport-stop-form .form-field:first-child{grid-column:1/-1}
+}
+@media print{
+ .transport-tabs,.transport-page .page-heading button,.transport-register .student-toolbar .student-tools,.row-actions,.transport-disclaimer{display:none!important}
+ .transport-page{padding:0}
+ .transport-register,.panel{box-shadow:none}
+}
