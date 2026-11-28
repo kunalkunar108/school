@@ -189,3 +189,29 @@ a { color: inherit; text-decoration: none; }
   .form-grid, .profile-details { grid-template-columns: 1fr; }
   .student-modal { padding: 18px; }
 }
+
+
+/* Academic setup workspace */
+.academic-tabs { display:flex; align-items:center; gap:7px; margin:20px 0 14px; border-bottom:1px solid var(--line); }
+.academic-tabs button { display:inline-flex; align-items:center; gap:8px; padding:11px 14px; border:0; border-bottom:2px solid transparent; background:transparent; color:#7b8799; font-size:11px; font-weight:650; }
+.academic-tabs button.selected { color:var(--primary); border-bottom-color:var(--primary); }
+.academic-chip-list { display:flex; align-items:center; gap:5px; }
+.academic-chip { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:23px; padding:0 7px; border-radius:6px; background:#edf3ff; color:#315fce; font-size:10px; font-weight:700; }
+.mini-add { width:23px; height:23px; display:grid; place-items:center; border:1px dashed #bdc9dd; border-radius:6px; background:white; color:#6c7d98; }
+.mini-add:hover { border-color:var(--primary); color:var(--primary); }
+.student-count { display:inline-flex; align-items:center; gap:6px; color:#52627a; }
+.subject-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:18px; }
+.subject-card { min-width:0; border:1px solid var(--line); border-radius:11px; padding:14px; }
+.subject-symbol { width:32px; height:32px; display:grid; place-items:center; border-radius:9px; background:var(--primary-soft); color:var(--primary); margin-bottom:12px; }
+.subject-card-name { color:#2c3c55; font-size:12px; font-weight:700; }
+.subject-card-meta { color:#8b97a8; font-size:10px; margin-top:5px; }
+.text-action { border:0; padding:0; margin-top:12px; background:transparent; color:#b45c5c; font-size:10px; font-weight:650; }
+.panel-note { padding:0 18px 17px; color:#8b97a8; font-size:10px; }
+.session-list { display:grid; gap:9px; }
+.session-row { display:flex; align-items:center; gap:12px; padding:13px; border:1px solid var(--line); border-radius:10px; }
+.session-icon { width:36px; height:36px; display:grid; place-items:center; border-radius:9px; background:var(--primary-soft); color:var(--primary); }
+.session-info { display:grid; gap:4px; flex:1; }
+.session-info strong { color:#34445d; font-size:12px; }
+.session-info span { color:#929daf; font-size:10px; }
+@media (max-width:900px) { .subject-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px) { .academic-tabs { overflow-x:auto; } .academic-tabs button { white-space:nowrap; padding:10px 9px; } .subject-grid { grid-template-columns:1fr 1fr; padding:12px; } .subject-card { padding:11px; } }
