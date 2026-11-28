@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { BookOpen, CalendarDays, GraduationCap, Plus, School, Users, X, Layers3, Trash2 } from 'lucide-react';
+import { BookOpen, CalendarDays, GraduationCap, Plus, School, Users, X, Layers3, Trash2, Search } from 'lucide-react';
 
 type SchoolClass = { id: string; name: string; sections: string[]; subjects: string[]; classTeacher: string };
 type Student = { id: string; name: string; className: string; section: string; status: string };
