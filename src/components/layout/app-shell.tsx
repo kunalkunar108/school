@@ -34,6 +34,7 @@ const groups = [
     { label: 'Library', href: '/library', icon: Library },
     { label: 'Transport', href: '/transport', icon: Bus },
     { label: 'Inventory', href: '/inventory', icon: Package },
+    { label: 'Visitors', href: '/visitors', icon: UserRound },
     { label: 'HR & Payroll', href: '/hr', icon: CreditCard },
   ]},
   { label: 'COMMUNICATION', links: [
