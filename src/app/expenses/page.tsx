@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Plus, Search, Download, Receipt, Wallet, Clock3, TrendingDown, X, Pencil, Trash2, Printer, CalendarDays, Repeat2 } from 'lucide-react';
+import { Plus, Search, Download, Receipt, Wallet, Clock3, TrendingDown, X, Pencil, Trash2, Printer, Repeat2 } from 'lucide-react';
 
 type Expense={id:string;title:string;category:string;vendor:string;amount:number;date:string;method:'Cash'|'UPI'|'Bank Transfer'|'Cheque'|'Card';reference:string;notes:string;status:'Paid'|'Pending';recurring:boolean;frequency:'Monthly'|'Quarterly'|'Yearly'|''};
 const KEY='crescent-demo-expenses', CATEGORIES_KEY='crescent-demo-expense-categories';
@@ -30,7 +30,9 @@ export default function ExpensesPage(){
  const months=useMemo(()=>Array.from(new Set(expenses.map(e=>e.date.slice(0,7)))).sort().reverse(),[expenses]);
  const currentMonth=today().slice(0,7);
  const thisMonth=expenses.filter(e=>e.date.startsWith(currentMonth));
- const yearTotal=expenses.filter(e=>e.date.slice(0,4)===today().slice(0,4)).reduce((s,e)=>s+e.amount,0);
+ const fyStartYear=new Date().getMonth()>=3?new Date().getFullYear():new Date().getFullYear()-1;
+ const fyStart=fyStartYear+'-04-01';
+ const yearTotal=expenses.filter(e=>e.date>=fyStart&&e.date<=today()).reduce((s,e)=>s+e.amount,0);
  const monthTotal=thisMonth.reduce((s,e)=>s+e.amount,0),pending=expenses.filter(e=>e.status==='Pending').reduce((s,e)=>s+e.amount,0);
  const filtered=expenses.filter(e=>(!query||[e.title,e.vendor,e.id,e.reference,e.category].some(v=>v.toLowerCase().includes(query.toLowerCase())))&&(categoryFilter==='All categories'||e.category===categoryFilter)&&(statusFilter==='All statuses'||e.status===statusFilter)&&(monthFilter==='All months'||e.date.startsWith(monthFilter)));
  const categoryTotals=categories.map(c=>({name:c,total:expenses.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)})).filter(x=>x.total>0).sort((a,b)=>b.total-a.total);
