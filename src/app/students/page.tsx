@@ -39,6 +39,7 @@ export default function StudentsPage() {
   const [editing, setEditing] = useState<Student | null>(null);
   const [viewing, setViewing] = useState<Student | null>(null);
   const [form, setForm] = useState(blankForm);
+  const [classOptions, setClassOptions] = useState(['Nursery','LKG','UKG',...Array.from({length:12},(_,i)=>'Class '+(i+1))]);
 
   useEffect(() => {
     try {
@@ -47,6 +48,7 @@ export default function StudentsPage() {
     } catch {
       localStorage.removeItem('crescent-demo-students');
     }
+    try { const academic = localStorage.getItem('crescent-demo-academic-setup'); if (academic) { const parsed = JSON.parse(academic) as { classes?: { name: string }[] }; if (parsed.classes?.length) setClassOptions(parsed.classes.map(item => item.name)); } } catch { /* keep default class list */ }
     setReady(true);
   }, []);
 
@@ -144,7 +146,7 @@ export default function StudentsPage() {
           <div className="modal-heading"><div><h2>{editing ? 'Edit student' : 'Add new student'}</h2><p>Enter the student's basic information below.</p></div><button type="button" className="icon-button" onClick={() => setModalOpen(false)}><X size={16}/></button></div>
           <div className="form-grid">
             <label className="form-field full"><span>Student full name *</span><input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Riya Sharma"/></label>
-            <label className="form-field"><span>Class *</span><select value={form.className} onChange={(e) => setForm({ ...form, className: e.target.value })}>{['Nursery','LKG','UKG',...Array.from({length:12},(_,i)=>'Class '+(i+1))].map((c) => <option key={c}>{c}</option>)}</select></label>
+            <label className="form-field"><span>Class *</span><select value={form.className} onChange={(e) => setForm({ ...form, className: e.target.value })}>{classOptions.map((c) => <option key={c}>{c}</option>)}</select></label>
             <label className="form-field"><span>Section</span><select value={form.section} onChange={(e) => setForm({ ...form, section: e.target.value })}>{['A','B','C','D'].map((s) => <option key={s}>{s}</option>)}</select></label>
             <label className="form-field"><span>Gender</span><select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })}><option>Male</option><option>Female</option><option>Other</option></select></label>
             <label className="form-field"><span>Parent / Guardian *</span><input required value={form.guardian} onChange={(e) => setForm({ ...form, guardian: e.target.value })} placeholder="Guardian name"/></label>
