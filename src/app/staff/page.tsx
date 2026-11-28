@@ -65,8 +65,9 @@ export default function StaffPage() {
     const normalized={...form,employeeId:form.employeeId.trim()||'CPS-'+String(Date.now()).slice(-5),name:form.name.trim()};
     if(editing) setStaff(list=>list.map(s=>s.id===editing?{...normalized,id:editing}:s));
     else setStaff(list=>[{...normalized,id:'staff-'+Date.now()},...list]);
-    if(normalized.department==='Teaching' && classes.length){
-      const next=classes.map(c=>({...c,classTeacher:normalized.classes.includes(c.name)?normalized.name:(c.classTeacher===staff.find(s=>s.id===editing)?.name?'Not assigned':c.classTeacher)}));
+    if(classes.length){
+      const previousName=staff.find(s=>s.id===editing)?.name;
+      const next=classes.map(c=>({...c,classTeacher:normalized.department==='Teaching'&&normalized.classes.includes(c.name)?normalized.name:(previousName&&c.classTeacher===previousName?'Not assigned':c.classTeacher)}));
       setClasses(next);
       try { const raw=localStorage.getItem(academicKey); if(raw){const setup=JSON.parse(raw) as Setup;localStorage.setItem(academicKey,JSON.stringify({...setup,classes:next}));} } catch { /* browser demo storage */ }
     }
