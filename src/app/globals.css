@@ -215,3 +215,24 @@ a { color: inherit; text-decoration: none; }
 .session-info span { color:#929daf; font-size:10px; }
 @media (max-width:900px) { .subject-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:520px) { .academic-tabs { overflow-x:auto; } .academic-tabs button { white-space:nowrap; padding:10px 9px; } .subject-grid { grid-template-columns:1fr 1fr; padding:12px; } .subject-card { padding:11px; } }
+
+
+/* Teachers and staff workspace */
+.staff-directory { margin-top:18px; }
+.staff-meta { color:#8b97a8; font-size:9px; margin-top:4px; white-space:normal; max-width:220px; line-height:1.5; }
+.staff-contact { display:grid; gap:5px; color:#68768d; font-size:10px; }
+.staff-contact span { display:flex; align-items:center; gap:6px; }
+.staff-contact svg { color:#929daf; flex:0 0 auto; }
+.staff-assignment { color:#526078; font-size:10px; white-space:normal; max-width:180px; line-height:1.45; }
+.staff-footer { padding:12px 19px 16px; border-top:1px solid var(--line); color:#929daf; font-size:10px; }
+.staff-modal { width:min(100%,680px); max-height:calc(100vh - 36px); overflow-y:auto; }
+.assignment-options { display:flex; flex-wrap:wrap; gap:8px; padding:11px; border:1px solid var(--line); border-radius:9px; background:#fbfcff; }
+.assignment-options label { display:inline-flex; align-items:center; gap:6px; padding:6px 8px; border:1px solid #e8edf5; border-radius:7px; background:white; color:#59677d; font-size:10px; font-weight:550; cursor:pointer; }
+.assignment-options input { accent-color:var(--primary); }
+.form-field small { color:#929daf; font-size:10px; font-weight:400; }
+@media (max-width:760px) {
+  .staff-directory .student-toolbar { gap:12px; }
+  .staff-directory .student-tools { align-items:stretch; }
+  .staff-directory .filter-select { min-width:0; }
+  .staff-contact { min-width:150px; }
+}
