@@ -13,6 +13,18 @@ const seed: Applicant[] = [
 ];
 const key = 'crescent-demo-admissions';
 const studentKey = 'crescent-demo-students';
+const demoStudents = [
+  { id: '1', admissionNo: 'CPS2026001', name: 'Aarav Kumar', className: 'Class 10', section: 'A', gender: 'Male', guardian: 'Rajesh Kumar', phone: '9876543210', status: 'Active' },
+  { id: '2', admissionNo: 'CPS2026002', name: 'Ananya Singh', className: 'Class 8', section: 'B', gender: 'Female', guardian: 'Amit Singh', phone: '9876543211', status: 'Active' },
+  { id: '3', admissionNo: 'CPS2026003', name: 'Vivaan Sharma', className: 'Class 12', section: 'A', gender: 'Male', guardian: 'Manoj Sharma', phone: '9876543212', status: 'Active' },
+  { id: '4', admissionNo: 'CPS2026004', name: 'Diya Kumari', className: 'Class 6', section: 'C', gender: 'Female', guardian: 'Sunil Kumar', phone: '9876543213', status: 'Active' },
+  { id: '5', admissionNo: 'CPS2026005', name: 'Aditya Verma', className: 'Class 9', section: 'A', gender: 'Male', guardian: 'Rakesh Verma', phone: '9876543214', status: 'Active' },
+  { id: '6', admissionNo: 'CPS2026006', name: 'Isha Gupta', className: 'Class 5', section: 'B', gender: 'Female', guardian: 'Pankaj Gupta', phone: '9876543215', status: 'Active' },
+  { id: '7', admissionNo: 'CPS2026007', name: 'Reyansh Das', className: 'Class 7', section: 'A', gender: 'Male', guardian: 'Sanjay Das', phone: '9876543216', status: 'Inactive' },
+  { id: '8', admissionNo: 'CPS2026008', name: 'Saanvi Patel', className: 'Class 11', section: 'B', gender: 'Female', guardian: 'Nitin Patel', phone: '9876543217', status: 'Active' },
+  { id: '9', admissionNo: 'CPS2026009', name: 'Arjun Sinha', className: 'Class 4', section: 'A', gender: 'Male', guardian: 'Deepak Sinha', phone: '9876543218', status: 'Active' },
+  { id: '10', admissionNo: 'CPS2026010', name: 'Myra Roy', className: 'Class 3', section: 'C', gender: 'Female', guardian: 'Aakash Roy', phone: '9876543219', status: 'Active' },
+];
 const classes = ['Nursery','LKG','UKG',...Array.from({ length: 12 }, (_, i) => 'Class ' + (i + 1))];
 
 export default function AdmissionsPage() {
@@ -29,7 +41,7 @@ export default function AdmissionsPage() {
   function updateStatus(item: Applicant, next: Applicant['status']) {
     if (next === 'Approved' && item.status !== 'Approved') {
       try {
-        const students = JSON.parse(localStorage.getItem(studentKey) || '[]') as Array<{ id: string; admissionNo: string; name: string; className: string; section: string; gender: string; guardian: string; phone: string; status: string }>;
+        const students = JSON.parse(localStorage.getItem(studentKey) || JSON.stringify(demoStudents)) as Array<{ id: string; admissionNo: string; name: string; className: string; section: string; gender: string; guardian: string; phone: string; status: string }>;
         if (!students.some(s => s.name.toLowerCase() === item.name.toLowerCase())) students.unshift({ id: String(Date.now()), admissionNo: 'CPS' + Date.now().toString().slice(-7), name: item.name, className: item.appliedClass, section: 'A', gender: 'Not specified', guardian: item.guardian, phone: item.phone, status: 'Active' });
         localStorage.setItem(studentKey, JSON.stringify(students));
       } catch { /* demo storage only */ }
