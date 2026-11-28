@@ -33,7 +33,7 @@ const seedAssignments:Assignment[]=[
 {id:'hw-1',title:'Quadratic Equations – Practice Set',description:'Complete exercise 4.2, questions 1–10. Show all working steps in your notebook.',className:'Class 10',section:'A',subject:'Mathematics',teacher:'Rahul Kumar',assignedDate:today(),dueDate:today(),type:'Homework',priority:'High',submissions:[
 {studentId:'1',studentName:'Aarav Kumar',admissionNo:'CPS2026001',status:'Reviewed',submittedOn:today(),marks:'9',feedback:'Correct method. Check the final sign.'},
 {studentId:'5',studentName:'Aditya Verma',admissionNo:'CPS2026005',status:'Submitted',submittedOn:today(),marks:'',feedback:''},
-{studentId:'11',studentName:'Riya Sinha',admissionNo:'CPS2026011',status:'Not Submitted',submittedOn:'',marks:'',feedback:''},
+
 ]},
 {id:'hw-2',title:'Science: Human Eye Diagram',description:'Draw and label a neat diagram of the human eye. Write the function of each part.',className:'Class 9',section:'A',subject:'Science',teacher:'Priya Das',assignedDate:today(),dueDate:today(),type:'Assignment',priority:'Normal',submissions:[
 {studentId:'5',studentName:'Aditya Verma',admissionNo:'CPS2026005',status:'Late',submittedOn:today(),marks:'',feedback:''},
@@ -67,7 +67,7 @@ export default function HomeworkPage(){
  const teachers=staff.filter(s=>s.department==='Teaching'&&s.status==='Active');
  function openNew(){setEditing(null);setForm(initialForm());setModal(true);}
  function openEdit(a:Assignment){setEditing(a.id);setForm({title:a.title,description:a.description,className:a.className,section:a.section,subject:a.subject,teacher:a.teacher,assignedDate:a.assignedDate,dueDate:a.dueDate,type:a.type,priority:a.priority});setModal(true);}
- function save(e:FormEvent){e.preventDefault();const existing=assignments.find(a=>a.id===editing);const next:Assignment={...form,id:editing||'hw-'+Date.now(),submissions:existing?existing.submissions:makeSubmissions(students,form.className,form.section)};setAssignments(list=>editing?list.map(a=>a.id===editing?next:a):[next,...list]);setActive(next.id);setModal(false);}
+ function save(e:FormEvent){e.preventDefault();const existing=assignments.find(a=>a.id===editing);const roster=makeSubmissions(students,form.className,form.section);const previous=new Map((existing?.submissions||[]).map(s=>[s.studentId,s]));const next:Assignment={...form,id:editing||'hw-'+Date.now(),submissions:existing?roster.map(s=>previous.get(s.studentId)||s):roster};setAssignments(list=>editing?list.map(a=>a.id===editing?next:a):[next,...list]);setActive(next.id);setModal(false);}
  function remove(a:Assignment){if(window.confirm('Delete this assignment and its demo submission records?')){setAssignments(list=>list.filter(x=>x.id!==a.id));if(active===a.id)setActive(null);}}
  function updateSubmission(studentId:string,patch:Partial<Submission>){if(!current)return;setAssignments(list=>list.map(a=>a.id!==current.id?a:{...a,submissions:a.submissions.map(s=>s.studentId===studentId?{...s,...patch}:s)}));}
  function exportList(){downloadCsv([['Title','Class','Section','Subject','Teacher','Assigned','Due','Type','Priority','Not submitted','Submitted','Reviewed'],...filtered.map(a=>[a.title,a.className,a.section,a.subject,a.teacher,a.assignedDate,a.dueDate,a.type,a.priority,String(a.submissions.filter(s=>s.status==='Not Submitted').length),String(a.submissions.filter(s=>s.status==='Submitted'||s.status==='Late').length),String(a.submissions.filter(s=>s.status==='Reviewed').length)])],'homework-register.csv');}
