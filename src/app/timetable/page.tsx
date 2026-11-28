@@ -36,6 +36,19 @@ const seedClasses:SchoolClass[]=[
 {id:'c9',name:'Class 9',sections:['A','B'],subjects:['English','Hindi','Mathematics','Science','Social Science'],classTeacher:'Meera Gupta'},
 {id:'c8',name:'Class 8',sections:['A','B'],subjects:['English','Hindi','Mathematics','Science','Social Science'],classTeacher:'Priya Das'},
 ];
+const seedSlots:Slot[]=[
+{id:'demo-01',day:'Monday',periodId:'p1',className:'Class 10',section:'A',subject:'English',teacher:'Vikash Singh',room:'Room 101'},
+{id:'demo-02',day:'Monday',periodId:'p2',className:'Class 10',section:'A',subject:'Mathematics',teacher:'Rahul Kumar',room:'Room 101'},
+{id:'demo-03',day:'Monday',periodId:'p4',className:'Class 10',section:'A',subject:'Social Science',teacher:'Meera Gupta',room:'Room 101'},
+{id:'demo-04',day:'Tuesday',periodId:'p1',className:'Class 10',section:'A',subject:'English',teacher:'Vikash Singh',room:'Room 101'},
+{id:'demo-05',day:'Tuesday',periodId:'p2',className:'Class 10',section:'A',subject:'Mathematics',teacher:'Rahul Kumar',room:'Room 101'},
+{id:'demo-06',day:'Tuesday',periodId:'p4',className:'Class 10',section:'A',subject:'Social Science',teacher:'Meera Gupta',room:'Room 101'},
+{id:'demo-07',day:'Monday',periodId:'p3',className:'Class 9',section:'A',subject:'English',teacher:'Vikash Singh',room:'Room 102'},
+{id:'demo-08',day:'Monday',periodId:'p5',className:'Class 9',section:'A',subject:'Mathematics',teacher:'Rahul Kumar',room:'Room 102'},
+{id:'demo-09',day:'Monday',periodId:'p6',className:'Class 9',section:'A',subject:'Social Science',teacher:'Meera Gupta',room:'Room 102'},
+{id:'demo-10',day:'Tuesday',periodId:'p3',className:'Class 9',section:'A',subject:'English',teacher:'Vikash Singh',room:'Room 102'},
+{id:'demo-11',day:'Tuesday',periodId:'p5',className:'Class 9',section:'A',subject:'Mathematics',teacher:'Rahul Kumar',room:'Room 102'},
+];
 const colors=['#edf3ff','#eaf8f2','#fff5e8','#f4edff','#eaf6fb','#fff0f0'];
 const colorFor=(subject:string)=>colors[Math.abs(subject.split('').reduce((n,c)=>n+c.charCodeAt(0),0))%colors.length];
 export default function TimetablePage(){
@@ -54,9 +67,9 @@ export default function TimetablePage(){
  const [periodDraft,setPeriodDraft]=useState<Period[]>(defaultPeriods);
  const [form,setForm]=useState({day:'Monday',periodId:'p1',className:'Class 10',section:'A',subject:'English',teacher:'Vikash Singh',room:'Room 101'});
  useEffect(()=>{
-  try{const raw=localStorage.getItem('crescent-demo-academic-setup');if(raw){const p=JSON.parse(raw) as Setup;if(p.classes?.length){setClasses(p.classes);setSelectedClass(p.classes[0].name);setSelectedSection(p.classes[0].sections[0]||'A');}}}catch{}
+  try{const raw=localStorage.getItem('crescent-demo-academic-setup');if(raw){const p=JSON.parse(raw) as Setup;if(p.classes?.length){setClasses(p.classes);const initial=p.classes.find(c=>c.name==='Class 10')||p.classes[0];setSelectedClass(initial.name);setSelectedSection(initial.sections[0]||'A');}}}catch{}
   try{const raw=localStorage.getItem('crescent-demo-staff');if(raw){const p=JSON.parse(raw) as Staff[];if(p.length)setStaff(p);}}catch{}
-  try{const raw=localStorage.getItem(timetableKey);if(raw)setSlots(JSON.parse(raw) as Slot[]);}catch{}
+  try{const raw=localStorage.getItem(timetableKey);if(raw)setSlots(JSON.parse(raw) as Slot[]);else setSlots(seedSlots);}catch{setSlots(seedSlots);}
   try{const raw=localStorage.getItem(periodsKey);if(raw)setPeriods(JSON.parse(raw) as Period[]);}catch{}
   setReady(true);
  },[]);
