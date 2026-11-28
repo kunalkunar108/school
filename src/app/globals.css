@@ -313,3 +313,84 @@ a { color: inherit; text-decoration: none; }
  .fee-snapshot strong { font-size:17px; }
 }
 @media(max-width:430px) { .fee-session { justify-content:flex-start; } .fee-snapshot { grid-template-columns:1fr; } }
+
+
+/* Examinations and results */
+.exam-tabs { margin-top:20px; }
+.exam-list-panel,.exam-workspace { padding:0; overflow:hidden; margin-top:14px; }
+.exam-selectors { display:flex; align-items:flex-end; gap:18px; margin-top:17px; padding:16px 18px; }
+.exam-selectors .form-field { min-width:230px; }
+.exam-selectors select { height:38px; border:1px solid var(--line); border-radius:8px; padding:0 10px; background:white; color:#34445d; }
+.exam-context { display:grid; gap:5px; padding-bottom:5px; }
+.exam-context strong { font-size:12px; color:#34445d; }
+.exam-context span { font-size:10px; color:#929daf; }
+.exam-section-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:19px; border-bottom:1px solid var(--line); }
+.exam-empty { min-height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#9aa6b7; text-align:center; padding:30px; }
+.exam-empty svg { color:#7190ce; }
+.exam-empty strong { color:#34445d; font-size:13px; }
+.exam-empty span { color:#929daf; font-size:11px; }
+.exam-subject-tabs { display:flex; gap:7px; overflow-x:auto; padding:14px 18px; border-bottom:1px solid var(--line); }
+.exam-subject-tabs button { display:grid; gap:4px; min-width:110px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:white; color:#64728a; text-align:left; font-size:11px; font-weight:700; }
+.exam-subject-tabs button.selected { border-color:#a9bff0; background:#f1f5ff; color:#315fce; }
+.exam-subject-tabs small { font-size:9px; font-weight:500; color:#929daf; }
+.marks-guidance { padding:12px 19px; color:#8290a4; background:#fafbfe; border-bottom:1px solid var(--line); font-size:10px; }
+.marks-guidance strong { color:#34445d; }
+.marks-input { width:110px; height:33px; border:1px solid #dfe6f0; border-radius:7px; padding:0 9px; outline:none; color:#34445d; font-size:11px; }
+.marks-input:focus { border-color:#8eacee; box-shadow:0 0 0 3px #edf3ff; }
+.result-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:16px 18px; border-bottom:1px solid var(--line); }
+.result-summary-grid > div { display:grid; gap:7px; padding:13px; border:1px solid var(--line); border-radius:9px; }
+.result-summary-grid span { color:#8995a8; font-size:10px; }
+.result-summary-grid strong { color:#2b3b55; font-size:19px; }
+.report-open { padding:7px 9px; font-size:10px; }
+.report-open:disabled { opacity:.4; cursor:not-allowed; }
+.exam-note { margin:13px 2px; color:#929daf; font-size:10px; line-height:1.6; }
+.exam-modal { width:min(100%,720px); max-height:calc(100vh - 36px); overflow-y:auto; }
+.exam-subject-config { margin-top:22px; }
+.exam-subject-config .exam-section-head { padding:0 0 12px; border:0; }
+.exam-subject-config h3 { margin:0; color:#34445d; font-size:12px; }
+.exam-subject-config p { margin:5px 0 0; color:#929daf; font-size:10px; }
+.subject-config-row { display:grid; grid-template-columns:minmax(120px,1fr) 120px 120px; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #f0f2f6; }
+.subject-config-row > strong { color:#526078; font-size:11px; }
+.subject-config-row label { display:grid; gap:5px; color:#929daf; font-size:9px; }
+.subject-config-row input { width:100%; height:32px; border:1px solid var(--line); border-radius:7px; padding:0 8px; color:#34445d; font-size:11px; }
+.report-modal { width:min(100%,760px); max-height:calc(100vh - 36px); overflow:auto; }
+.report-actions { display:flex; justify-content:space-between; margin-bottom:16px; }
+.report-paper { padding:28px; border:1px solid #e4e9f1; color:#263650; background:white; }
+.report-school { display:flex; justify-content:center; align-items:center; gap:13px; text-align:left; }
+.report-emblem { width:45px; height:45px; display:grid; place-items:center; border-radius:50%; border:2px solid #315fce; color:#315fce; font-size:15px; font-weight:800; }
+.report-school h2 { margin:0; font-size:17px; letter-spacing:.5px; }
+.report-school p { margin:5px 0 0; color:#8290a4; font-size:10px; }
+.report-title { margin:22px 0 17px; padding:9px; background:#f1f5ff; color:#315fce; text-align:center; font-size:11px; font-weight:800; letter-spacing:1px; }
+.report-student-info { display:grid; grid-template-columns:1fr 1fr; gap:13px 20px; margin-bottom:20px; }
+.report-student-info div,.report-total div { display:grid; gap:5px; }
+.report-student-info span,.report-total span { color:#929daf; font-size:9px; }
+.report-student-info strong,.report-total strong { color:#34445d; font-size:11px; }
+.report-table { width:100%; border-collapse:collapse; }
+.report-table th,.report-table td { padding:10px 8px; border:1px solid #e8edf4; text-align:left; font-size:10px; }
+.report-table th { background:#f8faff; color:#718099; font-weight:700; }
+.report-total { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:17px; padding:14px; background:#f8faff; }
+.report-total strong { font-size:13px; }
+.report-footer { display:flex; justify-content:space-between; margin-top:55px; padding-top:9px; border-top:1px solid #aeb8c8; color:#718099; font-size:10px; }
+@media(max-width:760px) {
+ .exam-selectors { align-items:stretch; flex-direction:column; }
+ .exam-selectors .form-field { min-width:0; }
+ .exam-section-head { align-items:flex-start; flex-direction:column; }
+ .result-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .report-paper { padding:16px; }
+ .report-school h2 { font-size:13px; }
+ .report-total { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:480px) {
+ .subject-config-row { grid-template-columns:1fr 1fr; }
+ .subject-config-row > strong { grid-column:1/-1; }
+ .report-student-info { grid-template-columns:1fr 1fr; }
+ .report-table th,.report-table td { padding:7px 5px; font-size:9px; }
+}
+@media print {
+ body * { visibility:hidden !important; }
+ .report-paper,.report-paper * { visibility:visible !important; }
+ .report-paper { position:absolute; inset:0; width:100%; border:0; padding:20mm; }
+ .report-actions { display:none !important; }
+ .modal-backdrop { position:static; display:block; padding:0; background:white; }
+ .report-modal { width:100%; max-height:none; overflow:visible; padding:0; box-shadow:none; }
+}
