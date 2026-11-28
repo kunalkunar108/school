@@ -41,7 +41,7 @@ const seedAssignments:Assignment[]=[
 {id:'hw-3',title:'English – Reading Comprehension',description:'Read the passage from chapter 6 and answer the five questions in complete sentences.',className:'Class 8',section:'B',subject:'English',teacher:'Meera Gupta',assignedDate:today(),dueDate:today(),type:'Homework',priority:'Low',submissions:[
 {studentId:'2',studentName:'Ananya Singh',admissionNo:'CPS2026002',status:'Reviewed',submittedOn:today(),marks:'10',feedback:'Well written.'},
 ]},
-]};
+];
 function makeSubmissions(list:Student[],className:string,section:string):Submission[]{return list.filter(s=>s.status==='Active'&&s.className===className&&s.section===section).map(s=>({studentId:s.id,studentName:s.name,admissionNo:s.admissionNo,status:'Not Submitted',submittedOn:'',marks:'',feedback:''}));}
 function downloadCsv(rows:string[][],name:string){const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 
