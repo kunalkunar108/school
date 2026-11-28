@@ -20,7 +20,7 @@ const seedBooks:Book[]=[
 {id:'b7',title:'Computer Science with Python',author:'Sumita Arora',isbn:'978-93-5306-321-4',category:'Computer',publisher:'Dhanpat Rai',shelf:'A-08',total:7},
 {id:'b8',title:'Malgudi Days',author:'R.K. Narayan',isbn:'978-01-400-1055-4',category:'Fiction',publisher:'Indian Thought',shelf:'B-07',total:6},
 ];
-const seedLoans:Loan[]=[
+const seedStudents:Student[]=[{id:'1',admissionNo:'CPS2026001',name:'Aarav Kumar',className:'Class 10',section:'A',status:'Active'},{id:'2',admissionNo:'CPS2026002',name:'Ananya Singh',className:'Class 8',section:'B',status:'Active'},{id:'3',admissionNo:'CPS2026003',name:'Vivaan Sharma',className:'Class 12',section:'A',status:'Active'},{id:'4',admissionNo:'CPS2026004',name:'Diya Kumari',className:'Class 6',section:'C',status:'Active'},{id:'5',admissionNo:'CPS2026005',name:'Aditya Verma',className:'Class 9',section:'A',status:'Active'}];\nconst seedLoans:Loan[]=[
 {id:'l1',bookId:'b1',studentId:'1',studentName:'Aarav Kumar',admissionNo:'CPS2026001',className:'Class 10',issueDate:addDays(today(),-5),dueDate:addDays(today(),-1),returnDate:'',finePaid:0},
 {id:'l2',bookId:'b3',studentId:'2',studentName:'Ananya Singh',admissionNo:'CPS2026002',className:'Class 8',issueDate:addDays(today(),-3),dueDate:addDays(today(),7),returnDate:'',finePaid:0},
 {id:'l3',bookId:'b4',studentId:'5',studentName:'Aditya Verma',admissionNo:'CPS2026005',className:'Class 9',issueDate:addDays(today(),-18),dueDate:addDays(today(),-8),returnDate:addDays(today(),-6),finePaid:30},
@@ -29,7 +29,7 @@ const blankBook=():BookForm=>({title:'',author:'',isbn:'',category:'General',pub
 function csv(rows:string[][],name:string){const body=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([body],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 function daysLate(due:string){return Math.max(0,Math.floor((new Date(today()+'T00:00:00').getTime()-new Date(due+'T00:00:00').getTime())/86400000));}
 export default function LibraryPage(){
- const [books,setBooks]=useState<Book[]>(seedBooks),[loans,setLoans]=useState<Loan[]>(seedLoans),[students,setStudents]=useState<Student[]>([]);
+ const [books,setBooks]=useState<Book[]>(seedBooks),[loans,setLoans]=useState<Loan[]>(seedLoans),[students,setStudents]=useState<Student[]>(seedStudents);
  const [ready,setReady]=useState(false),[tab,setTab]=useState<'catalogue'|'loans'>('catalogue'),[query,setQuery]=useState(''),[category,setCategory]=useState('All categories'),[loanFilter,setLoanFilter]=useState('All loans');
  const [bookModal,setBookModal]=useState(false),[issueModal,setIssueModal]=useState(false),[bookForm,setBookForm]=useState<BookForm>(blankBook()),[editing,setEditing]=useState<string|null>(null);
  const [issue,setIssue]=useState({bookId:'',studentId:'',issueDate:today(),dueDate:addDays(today(),14)});
