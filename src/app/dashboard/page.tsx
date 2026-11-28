@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   ArrowRight, ArrowUpRight, BookOpen, CalendarCheck, CalendarDays,
-  GraduationCap, IndianRupee, Plus, UserPlus, Users, Wallet,
+  GraduationCap, IndianRupee, Plus, UserPlus, Users, Wallet, FileText, Megaphone, ChartNoAxesCombined, Settings, ShieldCheck,
 } from 'lucide-react';
 
 const stats = [
@@ -105,6 +105,19 @@ export default function DashboardPage() {
           <a className="quick-action" href="/attendance"><span className="quick-icon"><CalendarCheck size={16}/></span>Mark attendance<ArrowRight size={13}/></a>
           <a className="quick-action" href="/fees"><span className="quick-icon"><Wallet size={16}/></span>Collect fees<ArrowRight size={13}/></a>
           <a className="quick-action" href="/timetable"><span className="quick-icon"><CalendarDays size={16}/></span>View timetable<ArrowRight size={13}/></a>
+        </div>
+      </section>
+
+      <section className="panel" style={{marginTop:17}}>
+        <PanelHeading title="Extended school workspace" subtitle="Newly added tools for documents, families, insights and administration"/>
+        <div className="quick-actions">
+          <a className="quick-action" href="/certificates"><span className="quick-icon"><FileText size={16}/></span>Generate certificates<ArrowRight size={13}/></a>
+          <a className="quick-action" href="/communication"><span className="quick-icon"><Megaphone size={16}/></span>Publish announcements<ArrowRight size={13}/></a>
+          <a className="quick-action" href="/reports"><span className="quick-icon"><ChartNoAxesCombined size={16}/></span>School reports<ArrowRight size={13}/></a>
+          <a className="quick-action" href="/parent-portal"><span className="quick-icon"><Users size={16}/></span>Parent portal preview<ArrowRight size={13}/></a>
+          <a className="quick-action" href="/student-portal"><span className="quick-icon"><GraduationCap size={16}/></span>Student portal preview<ArrowRight size={13}/></a>
+          <a className="quick-action" href="/settings"><span className="quick-icon"><Settings size={16}/></span>School settings<ArrowRight size={13}/></a>
+          <a className="quick-action" href="/quality-assurance"><span className="quick-icon"><ShieldCheck size={16}/></span>Final QA checklist<ArrowRight size={13}/></a>
         </div>
       </section>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:20,color:'#9aa5b5',fontSize:10}}><span>© 2026 Crescent Public School · Demo environment</span><span>Last updated just now</span></div>
